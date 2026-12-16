@@ -264,10 +264,13 @@ class TestReproducibleBuild(unittest.TestCase):
 
         tmp = tempfile.mkdtemp(prefix="callkpi_test_")
         try:
-            # 1) 生成数据源（写到仓库 demo 目录会污染，这里校验脚本可重复执行即可）
-            r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_demo_data.py")],
+            # 1) 生成数据源到临时目录（不污染仓库里的 demo）
+            src_dir = os.path.join(tmp, "src_data")
+            r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "make_demo_data.py"),
+                                "--out", src_dir],
                                cwd=ROOT, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr[-500:])
+            self.assertTrue(os.path.exists(src_dir))
 
             # 2) 用模板建底表到临时目录
             r = subprocess.run([sys.executable, os.path.join(ROOT, "src", "init_basebook.py"),

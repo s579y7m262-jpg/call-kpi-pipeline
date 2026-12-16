@@ -351,6 +351,10 @@ def write_resign():
 
 
 def main() -> None:
+    global OUT_DIR
+    argv = sys.argv[1:]
+    if "--out" in argv and argv.index("--out") + 1 < len(argv):
+        OUT_DIR = os.path.abspath(argv[argv.index("--out") + 1])
     os.makedirs(OUT_DIR, exist_ok=True)
     print("生成演示数据源 ->", OUT_DIR)
     write_ec_csvs()
