@@ -1,0 +1,13 @@
+# 统一换行
+* text=auto eol=lf
+
+# Windows 批处理必须 CRLF
+*.bat text eol=crlf
+
+# 二进制
+*.xlsx binary
+*.png binary
+*.jpg binary
+
+# CSV 视为文本（demo 合成数据才有）
+*.csv text

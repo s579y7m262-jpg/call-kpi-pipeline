@@ -1,0 +1,28 @@
+# ---- 真实数据 / 真实输出：绝不入仓 ----
+/20[0-9][0-9][0-9][0-9]/        # 根下的 YYYYMM 月份目录（202611/ 等）
+/uploads/
+/data/
+
+# ---- 真实模板含业务数据，只留合成的 demo 模板 ----
+templates/*.xlsx
+!templates/demo_template.xlsx
+
+# ---- 临时/日志 ----
+*.log
+~$*.xlsx
+tmp/
+build/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 编辑器 / 系统 ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
